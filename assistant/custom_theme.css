@@ -1,0 +1,270 @@
+/* ===== 百万客群经营助手 - 深色科技风 UI ===== */
+
+/* 全局样式 */
+html, body {
+    background: linear-gradient(135deg, #0a1929 0%, #0d2137 50%, #0a1929 100%) !important;
+    font-family: 'Microsoft YaHei', 'PingFang SC', -apple-system, 'Helvetica Neue', sans-serif !important;
+    min-height: 100vh !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    color: #f1f5f9 !important;
+}
+
+/* 科技网格背景 */
+body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(56, 189, 248, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(56, 189, 248, 0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.gradio-container {
+    max-width: 1400px !important;
+    margin: 0 auto !important;
+    padding: 0 !important;
+    background: transparent !important;
+    position: relative !important;
+    z-index: 1 !important;
+}
+
+/* ===== 顶部标题栏 ===== */
+.app-header {
+    text-align: center !important;
+    padding: 20px 0 10px !important;
+    position: relative !important;
+    margin-bottom: 20px !important;
+}
+.app-header::after {
+    content: '' !important;
+    position: absolute !important;
+    bottom: 0 !important;
+    left: 20% !important;
+    width: 60% !important;
+    height: 1px !important;
+    background: linear-gradient(90deg, transparent, rgba(56,189,248,0.5), transparent) !important;
+}
+.app-title {
+    font-size: 28px !important;
+    font-weight: 800 !important;
+    background: linear-gradient(135deg, #38bdf8, #818cf8, #38bdf8) !important;
+    -webkit-background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+    background-clip: text !important;
+    letter-spacing: 4px !important;
+    text-shadow: 0 0 30px rgba(56,189,248,0.3) !important;
+}
+.app-subtitle {
+    color: #64748b !important;
+    font-size: 13px !important;
+    margin-top: 4px !important;
+    letter-spacing: 6px !important;
+}
+
+/* ===== 消息气泡 ===== */
+.message-wrap {
+    background: transparent !important;
+    border-radius: 12px !important;
+    margin-bottom: 8px !important;
+}
+.user-message, .assistant-message {
+    border-radius: 12px !important;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.2) !important;
+}
+.user-message {
+    background: linear-gradient(135deg, rgba(56, 100, 180, 0.3), rgba(30, 60, 120, 0.3)) !important;
+    border: 1px solid rgba(56, 189, 248, 0.15) !important;
+    padding: 12px 16px !important;
+}
+.assistant-message {
+    background: rgba(15, 23, 42, 0.6) !important;
+    border: 1px solid rgba(56, 189, 248, 0.08) !important;
+    padding: 16px 20px !important;
+}
+
+/* 消息文本颜色 */
+.message-wrap p, .message-wrap li, .message-wrap td, .message-wrap th {
+    color: #e2e8f0 !important;
+}
+.message-wrap code {
+    background: rgba(56, 189, 248, 0.1) !important;
+    border: 1px solid rgba(56, 189, 248, 0.15) !important;
+    border-radius: 4px !important;
+    padding: 1px 6px !important;
+    color: #7dd3fc !important;
+}
+.message-wrap pre {
+    background: rgba(0, 0, 0, 0.4) !important;
+    border: 1px solid rgba(56, 189, 248, 0.1) !important;
+    border-radius: 8px !important;
+}
+
+/* Markdown 表格样式 */
+.message-wrap table {
+    border-collapse: collapse !important;
+    border-radius: 8px !important;
+    overflow: hidden !important;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2) !important;
+}
+.message-wrap th {
+    background: rgba(56, 189, 248, 0.15) !important;
+    color: #7dd3fc !important;
+    padding: 8px 12px !important;
+    border: 1px solid rgba(56, 189, 248, 0.1) !important;
+}
+.message-wrap td {
+    padding: 6px 12px !important;
+    border: 1px solid rgba(56, 189, 248, 0.06) !important;
+    background: rgba(0, 0, 0, 0.15) !important;
+}
+
+/* ===== 输入框 ===== */
+.gr-box, .input-container, textarea, input[type="text"], input[type="search"] {
+    background: rgba(15, 23, 42, 0.8) !important;
+    border: 1px solid rgba(56, 189, 248, 0.15) !important;
+    border-radius: 10px !important;
+    color: #e2e8f0 !important;
+    transition: all 0.3s ease !important;
+}
+textarea:focus, input:focus {
+    border-color: #38bdf8 !important;
+    box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.15), 0 0 20px rgba(56, 189, 248, 0.1) !important;
+}
+textarea::placeholder {
+    color: #64748b !important;
+}
+
+/* ===== 按钮 ===== */
+button, .gr-button, input[type="submit"] {
+    background: linear-gradient(135deg, #38bdf8, #818cf8) !important;
+    border: none !important;
+    border-radius: 10px !important;
+    color: #fff !important;
+    font-weight: 600 !important;
+    padding: 8px 20px !important;
+    transition: all 0.3s ease !important;
+    box-shadow: 0 2px 10px rgba(56,189,248,0.2) !important;
+}
+button:hover {
+    transform: translateY(-2px) !important;
+    box-shadow: 0 6px 20px rgba(56,189,248,0.3) !important;
+}
+
+/* 微调按钮 */
+button.svelte-1j4lxqt, button.sm {
+    background: rgba(56, 189, 248, 0.1) !important;
+    border: 1px solid rgba(56, 189, 248, 0.2) !important;
+    color: #94a3b8 !important;
+    border-radius: 8px !important;
+}
+button.svelte-1j4lxqt:hover {
+    background: rgba(56, 189, 248, 0.2) !important;
+    color: #38bdf8 !important;
+}
+
+/* ===== 右侧卡片统一风格 ===== */
+.gr-box, .panel, .card {
+    background: rgba(15, 23, 42, 0.5) !important;
+    border: 1px solid rgba(56, 189, 248, 0.08) !important;
+    border-radius: 12px !important;
+}
+
+/* 推荐问题区域 */
+.gr-examples, .examples-holder {
+    background: rgba(15, 23, 42, 0.5) !important;
+    border: 1px solid rgba(56, 189, 248, 0.08) !important;
+    border-radius: 12px !important;
+    padding: 16px !important;
+    margin-top: 16px !important;
+}
+.gr-examples label, .examples-holder label {
+    display: none !important;  /* 隐藏默认 label，使用自定义 HTML */
+}
+.gr-examples button, .examples-holder button {
+    background: rgba(56, 189, 248, 0.06) !important;
+    border: 1px solid rgba(56, 189, 248, 0.12) !important;
+    border-radius: 8px !important;
+    color: #94a3b8 !important;
+    padding: 8px 14px !important;
+    margin: 4px 0 !important;
+    transition: all 0.25s ease !important;
+    width: 100% !important;
+    text-align: left !important;
+    font-size: 13px !important;
+}
+.gr-examples button:hover, .examples-holder button:hover {
+    background: rgba(56, 189, 248, 0.15) !important;
+    border-color: rgba(56, 189, 248, 0.3) !important;
+    color: #7dd3fc !important;
+    box-shadow: 0 2px 8px rgba(56,189,248,0.1) !important;
+    transform: translateX(2px) !important;
+}
+
+/* ===== 滚动条 ===== */
+::-webkit-scrollbar {
+    width: 5px !important;
+    height: 5px !important;
+}
+::-webkit-scrollbar-track {
+    background: rgba(15, 23, 42, 0.3) !important;
+}
+::-webkit-scrollbar-thumb {
+    background: rgba(56, 189, 248, 0.2) !important;
+    border-radius: 4px !important;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(56, 189, 248, 0.4) !important;
+}
+
+/* ===== 头像 ===== */
+.avatar-image {
+    border: 2px solid rgba(56, 189, 248, 0.2) !important;
+    border-radius: 50% !important;
+}
+
+/* ===== 分隔线 ===== */
+hr, .gr-divider {
+    border-color: rgba(56, 189, 248, 0.06) !important;
+}
+
+/* ===== 复选框样式 ===== */
+.gr-checkboxgroup {
+    background: rgba(15, 23, 42, 0.4) !important;
+    border: 1px solid rgba(56, 189, 248, 0.08) !important;
+    border-radius: 12px !important;
+    padding: 12px !important;
+}
+.gr-checkboxgroup label {
+    color: #94a3b8 !important;
+}
+.gr-checkboxgroup span {
+    color: #64748b !important;
+}
+
+/* ===== 加载动画状态 ===== */
+.typing-status {
+    color: #64748b !important;
+    font-size: 13px !important;
+}
+
+/* ===== 文件上传 ===== */
+.upload-container {
+    background: rgba(15, 23, 42, 0.4) !important;
+    border: 1px dashed rgba(56, 189, 248, 0.2) !important;
+    border-radius: 10px !important;
+}
+
+/* ===== 提示文字 ===== */
+.gr-form-text, .help-text, .info-text {
+    color: #64748b !important;
+}
+
+/* ===== 状态标签 ===== */
+.gr-badge {
+    border-radius: 6px !important;
+    padding: 2px 10px !important;
+}
