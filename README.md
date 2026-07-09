@@ -1,9 +1,9 @@
-# BankAgent — AI 银行客户分析助手
+# QuantMind — 量化智脑 · 金融决策助手
 
-> **BankAgent** is an LLM-powered SQL Agent for banking customer insights.
+> **QuantMind** is an AI-powered Quantitative Intelligence Brain for financial decision-making.
 > Built with LightGBM + SHAP + ARIMA + Flask + SQLite + qwen-agent.
 
-> 一个面向银行业的 **百万级客户精准营销 AI 运营** 项目。基于 LLM Agent 技术，通过自然语言交互即可查询 10,000 名客户数据，覆盖数据建库、客户分层、分类预测、聚类分群、关联规则挖掘、AUM 时序预测、Web 看板、AI 智能助手等全链路能力。
+> 一个面向**金融投资与银行风控**的 **量化智脑·金融决策助手** 项目。基于 LLM Agent 与机器学习算法，通过自然语言交互即可分析客户数据、预测资产趋势、挖掘投资模式，覆盖数据建库、客户分层、分类预测、聚类分群、关联规则挖掘、AUM 时序预测、Web 看板、AI 智能助手等全链路能力。
 
 ---
 
@@ -19,63 +19,64 @@
 
 ## 项目背景
 
-通过整合客户基础信息、资产、行为等多维度数据，利用数据分析和智能算法，提升客户价值挖掘、精准营销和风险管理能力。
+**QuantMind（量化智脑）** 是一个金融量化分析与智能决策平台。通过整合客户基础信息、资产、行为等多维度数据，利用数据分析和智能算法，提升客户价值挖掘、精准营销和风险管理能力。
 
-**核心场景：**
+**核心功能场景：**
 
-1. **分类算法** — 预测客户未来 3 个月资产提升至 100 万+ 的概率
-2. **聚类分析** — 客户分群（高复购 / 中产家庭 / 年轻高消费）
-3. **关联分析** — 挖掘存款、理财、基金、保险的产品组合模式
-4. **时间序列** — 预测客户未来 AUM 增长趋势
-5. **Web 看板** — 动态展示客户结构、资产分布等核心指标
-6. **AI 智能助手** — 用自然语言直接查数据库，自动生成 SQL + 图表
+1. **量化预测** — 使用逻辑回归、决策树、LightGBM 等算法预测客户资产提升概率
+2. **客户分群** — K-Means 聚类分析，精准定位高复购/家庭/年轻客群
+3. **关联挖掘** — Apriori 算法挖掘存款、理财、基金、保险的产品组合模式
+4. **趋势预测** — ARIMA 时序模型预测客户 AUM 增长趋势
+5. **智能决策** — SHAP 可解释 AI，让每个预测都有据可循
+6. **Web 看板** — 动态展示客户结构、资产分布等核心金融指标
+7. **AI 助手** — 自然语言直接查数据库，自动生成 SQL + 可视化图表
 
 ---
 
 ## 项目结构
 
 ```
-CASE-百万客群经营/
-├── data/                      # 原始数据 & 数据库
-│   ├── customer_base.csv              # 10,000 条客户基础信息
-│   ├── customer_behavior_assets.csv   # 120,000 条月度行为资产记录
-│   ├── create_sql.sql                 # MySQL 建表 DDL（参考）
-│   ├── 客户数据库建表.sql             # 单表 DDL（参考）
-│   └── customer.db                    # 构建后生成的 SQLite 数据库
+QuantMind — 量化智脑·金融决策助手/
+├── data/                      # 数据资产 & SQLite 数据库
+│   ├── customer_base.csv                  # 10,000 条客户基础信息
+│   ├── customer_behavior_assets.csv       # 120,000 条月度行为资产记录
+│   ├── create_sql.sql                     # MySQL 建表 DDL（参考）
+│   ├── 客户数据库建表.sql                  # 单表 DDL（参考）
+│   └── customer.db                        # 构建后生成的 SQLite 数据库
 │
-├── scripts/                   # 辅助脚本
-│   ├── build_sqlite.py                # 构建 SQLite 数据库
-│   ├── verify_db.py                   # 验证数据库结构
-│   └── read_data.py                   # CSV 数据预览
+├── scripts/                   # 数据处理辅助脚本
+│   ├── build_sqlite.py                  # 构建 SQLite 数据库
+│   ├── verify_db.py                     # 验证数据库结构
+│   └── read_data.py                     # CSV 数据预览
 │
-├── models/                    # 模型训练 & 预测
-│   ├── logistic_regression_high_value.py   # 逻辑回归基线
-│   ├── decision_tree_high_value.py         # 决策树
-│   ├── lightgbm_high_value.py              # LightGBM 主模型
-│   ├── lightgbm_high_value_predict.py      # 单客户预测
-│   ├── shap_lightgbm_high_value.py         # SHAP 解释
-│   ├── clustering_customer_segmentation.py # K-Means 聚类
-│   ├── apriori_product_combination.py      # Apriori 关联规则
-│   └── arima_asset_trend.py               # ARIMA 时序预测
+├── models/                    # 量化模型训练 & 预测
+│   ├── logistic_regression_high_value.py      # 逻辑回归基线模型
+│   ├── decision_tree_high_value.py            # 决策树模型
+│   ├── lightgbm_high_value.py                 # LightGBM 主模型
+│   ├── lightgbm_high_value_predict.py         # 单客户预测
+│   ├── shap_lightgbm_high_value.py            # SHAP 可解释性分析
+│   ├── clustering_customer_segmentation.py    # K-Means 聚类分群
+│   ├── apriori_product_combination.py         # Apriori 关联规则挖掘
+│   └── arima_asset_trend.py                  # ARIMA 时序预测
 │
-├── dashboard/                 # Web 看板
-│   ├── app.py                          # Flask 后端
-│   ├── templates/dashboard.html         # ECharts 页面
+├── dashboard/                 # 金融决策 Web 看板
+│   ├── app.py                           # Flask 后端服务
+│   ├── templates/dashboard.html          # ECharts 可视化页面
 │   └── static/echarts.min.js
 │
-├── assistant/                 # AI 智能助手
-│   ├── bank_customer_assistant.py       # LLM Agent 智能助手
+├── assistant/                 # AI 金融决策助手
+│   ├── bank_customer_assistant.py        # LLM Agent 智能助手
 │   └── 智能助手问题集.md
 │
-├── pipeline/                  # 批量预测 & 营销产出
+├── pipeline/                  # 批量预测 & 营销决策链
 │   ├── simulate_customers_and_predict.py  # 模拟客户 + 批量预测
-│   ├── simulated_customers_explain.py     # LLM 解释每个客户
-│   └── 客户话术生成.py                    # 生成营销话术
+│   ├── simulated_customers_explain.py     # LLM 个性化解释
+│   └── 客户话术生成.py                     # 生成营销话术
 │
-├── experiments/               # 实验性脚本
-│   └── 1-情感分析-Qwen.py              # 通义千问情感分析 Demo
+├── experiments/               # 实验性探索
+│   └── 1-情感分析-Qwen.py               # 通义千问情感分析 Demo
 │
-├── docs/                      # 模型解释文档
+├── docs/                      # 量化模型解释文档
 │   ├── 逻辑回归解释.md / 决策树解释.md
 │   ├── LightGBM解释.md / LightGBM-SHAP解释.md
 │   ├── 数据表字段含义.md
@@ -91,6 +92,7 @@ CASE-百万客群经营/
 │   ├── BreadBasket_DMS.csv
 │   └── apriori_breadbasket.py
 │
+├── screenshots/               # 效果截图
 ├── .gitignore / LICENSE / README.md / requirements.txt
 ```
 
